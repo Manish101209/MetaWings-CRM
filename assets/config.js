@@ -5,6 +5,6 @@
  * Baad mein "Manage deployments → Edit → New version" karne par URL wahi rehta hai.
  */
 window.MW_CONFIG = {
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbyLIEC9kRnZD_3TjpEMvaswVo3Wzy2LnYAO2Z9ybXSb-6Y1GMQEOCE4-4cSXOtMma3L/exec',
   ENV: 'production'
 };

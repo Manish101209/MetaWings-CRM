@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1222">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>MetaWings CRM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div id="topProgress" class="top-progress" hidden></div>
+
+  <!-- Boot -->
+  <div id="boot" class="boot" aria-live="polite">
+    <span class="logo logo-lg" aria-hidden="true">MW</span>
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="sr-only">Loading…</span>
+  </div>
+
+  <!-- Login -->
+  <main id="login" class="login" hidden>
+    <div class="login-card">
+      <span class="logo logo-lg" aria-hidden="true">MW</span>
+      <h1>MetaWings CRM</h1>
+      <p class="login-sub">Sales · Clients · Accounts — Patna team workspace</p>
+      <form id="loginForm" class="login-form" autocomplete="off" novalidate>
+        <label for="pinInput">Apna PIN dalein</label>
+        <input id="pinInput" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+               autocomplete="current-password" placeholder="••••••" aria-describedby="loginError" required>
+        <p id="loginError" class="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">
+          <span>Workspace kholein</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+      <p class="login-foot"><i class="fa-solid fa-lock" aria-hidden="true"></i> PIN kisi ke saath share na karein</p>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">MW</span>
+        <div class="brand-text">
+          <strong>MetaWings</strong>
+          <small id="who"></small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="syncState" class="sync-state" aria-live="polite"></span>
+        <button id="syncBtn" type="button" class="icon-btn icon-btn-dark" aria-label="Data refresh karein" title="Refresh">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+        </button>
+        <button id="logoutBtn" type="button" class="icon-btn icon-btn-dark" aria-label="Logout" title="Logout">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+    <nav id="nav" class="nav" aria-label="Main menu"></nav>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <!-- Bottom sheet / modal -->
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-inner">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <div class="sheet-titles">
+          <h2 id="sheetTitle" tabindex="-1"></h2>
+          <p id="sheetSub" class="sheet-sub"></p>
+        </div>
+        <button type="button" class="icon-btn" data-act="closeSheet" aria-label="Band karein">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog id="confirmDlg" class="sheet sheet-confirm" aria-labelledby="confirmTitle">
+    <div class="sheet-inner">
+      <header class="sheet-head"><h2 id="confirmTitle">Pakka?</h2></header>
+      <div class="sheet-body">
+        <p id="confirmMsg" class="confirm-msg"></p>
+        <div class="btn-row">
+          <button type="button" id="confirmNo" class="btn btn-ghost">Nahi</button>
+          <button type="button" id="confirmYes" class="btn btn-danger">Haan</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="tip" class="chart-tip" role="tooltip" hidden></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
